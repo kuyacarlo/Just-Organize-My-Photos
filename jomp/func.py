@@ -41,8 +41,10 @@ def viewFile(path):
     if path == "":
         return None
     try:
-        os.startfile(path, "open")
-    except:
+        os.startfile(path, "open")  # Windows
+    except AttributeError:
+        os_run(["xdg-open", path], check=False)
+    except OSError:
         pass
 
 
@@ -50,13 +52,27 @@ def showInExplorer(path):
     if path == "":
         return None
 
-    os_run(
-        [
-            os.path.join(os.getenv("WINDIR"), "explorer.exe"),
-            "/select,",
-            os.path.normpath(path),
-        ]
-    )
+    windir = os.getenv("WINDIR")
+    if windir:
+        os_run(
+            [os.path.join(windir, "explorer.exe"), "/select,", os.path.normpath(path)],
+            check=False,
+        )
+        return
+
+    # Linux / macOS: open containing directory
+    folder = path if os.path.isdir(path) else os.path.dirname(path)
+    os_run(["xdg-open", folder], check=False)
+
+
+def move_unique(src: str, dest_dir: str) -> str:
+    """Move src into dest_dir, renaming on collision. Returns final path."""
+    os.makedirs(dest_dir, exist_ok=True)
+    new_pth = os.path.join(dest_dir, os.path.basename(src))
+    if os.path.isfile(new_pth):
+        new_pth = smartRename(new_pth)
+    os.replace(src, new_pth)
+    return new_pth
 
 
 def isAccepted(event):

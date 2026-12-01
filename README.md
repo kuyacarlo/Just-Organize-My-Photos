@@ -22,17 +22,20 @@ Main screen of the app:
 * Smart file renaming on move (both files are preserved if they have identical names).
 * Folder selection on first button click, or via <kbd>RMB</kbd> or <kbd>Ctrl</kbd> + <kbd>LMB</kbd>.
 * File preview with the ability to open in the default photo viewer (<kbd>LMB</kbd>) or file explorer (<kbd>RMB</kbd>).
+* **Staging mode (default):** keys move into `~/Desktop/.staging/<slot>/` first; **Commit** / **Commit all** flush to final folders. Toggle Staging OFF for the old direct-move behavior.
+* **Undo** last staged move (<kbd>U</kbd>).
+* **Other** destination (<kbd>O</kbd>) without burning a numbered bind.
+* Color-tinted slot buttons with staged-file count badges.
+* Persisted binds in `~/.config/potat-dev/jomp.conf`.
 
-## Planned Features:
+## Staging workflow
 
-* Settings! More settings!!!
-* Hotkey customization and quantity adjustments.
-* More informative (color-coded) photo resolution indicators.
-* Sorting by size/name/resolution.
-* Opening multiple folders simultaneously.
-* Scanning for photos in subdirectories.
-* Option to delete/move all corrupted files at once.
-* Distribution as an executable file.
+1. `jomp --dir /path/to/inbox` (e.g. a `Desktop/sortt` bucket).
+2. Bind finals once (RMB / Ctrl+click on a key) — or use saved conf.
+3. Sort with `0–9` / Space / Enter — files land in staging; badges count up.
+4. Review staging folders if needed; **Undo** mistakes.
+5. **Commit** (last slot) or **Commit all** (`Ctrl+C`) when happy.
+6. Quit prompts to commit leftover staged files.
 
 ## How to Run
 
